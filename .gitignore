@@ -1,0 +1,10 @@
+build*/
+*.exe
+
+# Tuya keys. Never commit these.
+devices.json
+tinytuya.json
+tuya-raw.json
+snapshot.json
+switches.dat
+__pycache__/
