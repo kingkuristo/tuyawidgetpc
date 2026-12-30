@@ -59,7 +59,7 @@ Go to [platform.tuya.com](https://platform.tuya.com) and sign up. This account i
    | India | India |
    | China | Mainland China |
 
-   Not listed? See [Tuya's full list](https://developer.tuya.com/en/docs/iot/oem-app-data-center-distributed?id=Kafi0ku9l07qb). The wrong data center is the most common reason setup fails.
+   Not listed? See [Tuya's full list](https://developer.tuya.com/en/docs/iot/oem-app-data-center-distributed?id=Kafi0ku9l07qb). With the wrong data center, your devices will not show up.
 
 5. Choose **Create**.
 
