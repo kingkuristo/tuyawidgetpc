@@ -1,0 +1,52 @@
+name: Report a problem
+description: Something in Light Island does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚠️ Do not post your keys
+        This page is public. Never include your Tuya **Access ID**, **Access Secret**, device IDs or local keys, and do not attach `switches.dat`, `devices.json` or `tinytuya.json`. Cover them in screenshots too.
+
+        **Posted one by mistake?** Editing the report does not remove it, because older versions stay visible. Delete that project on Tuya's site and create a new one.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: message
+    attributes:
+      label: Message shown, if any
+      placeholder: Not reachable
+  - type: input
+    id: version
+    attributes:
+      label: Light Island version
+      description: Right-click LightIsland.exe, then Properties > Details.
+      placeholder: 1.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options: [Windows 11, Windows 10]
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: What is it about?
+      options: [A switch or light, Air conditioner, Setup, The look of the island, Something else]
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: I checked my text and screenshots. They contain no Access ID, Access Secret, device ID or local key.
+          required: true

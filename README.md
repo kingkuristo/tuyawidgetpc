@@ -183,6 +183,12 @@ If the QR code will not link, note that Tuya allows one Smart Life account in at
 
 Press **Ctrl+Alt+L**, or click its icon by the clock. If there is no icon, start `LightIsland.exe` again.
 
+### Still stuck?
+
+[Report the problem](../../issues/new/choose). Reports are public, so never include your Access ID, Access Secret, device IDs or local keys, and cover them in screenshots.
+
+If you post one by mistake, delete that project on Tuya's site and create a new one. Editing the report does not remove it, because older versions stay visible.
+
 ## Update or remove
 
 - **Update:** choose **⋯ > Quit**, replace `LightIsland.exe` with the new one and open it. Your setup is kept.
