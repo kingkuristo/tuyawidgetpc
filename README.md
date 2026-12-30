@@ -2,76 +2,192 @@
 
 A small glass island for Windows that controls your Smart Life and Tuya Wi-Fi switches, and your air conditioner through a smart IR remote.
 
-![Light Island as a pill, opened, and as an air-con remote](docs/preview.png)
+![Light Island open on the desktop, and its air conditioner remote](docs/preview.png)
 
-- **One small file.** No installer, and nothing else to install.
-- **Local lights.** Switching goes straight over your home network, not through the cloud.
-- **Works away from home.** When your home network is out of reach, it goes through Tuya's cloud instead.
-- **Air-con remote.** Power, temperature, mode and fan speed, plus the room's temperature and humidity.
-- **Out of the way.** A pill shows how many lights are on. Hover to open it.
-- **Yours to style.** Clear or frosted glass, dark or light, five colours, three sizes, any position.
-- **Keys kept safe.** Switch keys are encrypted for your Windows account. Your Tuya login is kept only for control away from home or an IR remote, and it is encrypted too.
+It rests as a small pill and opens when you point at it:
 
-## Get started
+![Light Island as a pill](docs/pill.png)
 
-1. Download `LightIsland.exe` from [Releases](../../releases) and open it.
-2. Choose **Try demo lights** to look around, or connect your own switches as below.
+- **One small file.** Nothing else to install.
+- **Fast lights.** At home, switching goes over your own network, not through the cloud.
+- **Works away from home.** It switches to Tuya's cloud when your home network is out of reach.
+- **Air conditioner remote.** Power, temperature, mode and fan speed, plus the room's temperature and humidity.
+- **Yours to style.** Clear or frosted glass, five colours, three sizes, any position.
+- **Private.** Keys are encrypted on your PC, and there is no analytics.
 
-Windows may warn about an unknown publisher because the app is not signed. You can check the file against the SHA-256 on the release page, or [build it yourself](#build-it-yourself). If Windows Firewall asks, allow **private networks** so the app can find your switches.
+**Contents:** [Install](#1-install) · [Get your Tuya keys](#2-get-your-tuya-keys) · [Connect](#3-connect-your-devices) · [Everyday use](#everyday-use) · [Air conditioner](#air-conditioner) · [Away from home](#away-from-home) · [Fix a problem](#fix-a-problem) · [Your data](#your-data) · [Build it](#build-it-yourself)
 
-Needs 64-bit Windows 10 (version 1703 or later) or Windows 11. Frosted glass needs Windows 10 version 2004 or later.
+## Before you start
 
-## Connect your switches
+You need:
 
-Tuya gives each switch a private key. You fetch the keys once through a free developer project.
+- A PC with 64-bit Windows 10 (version 1703 or later) or Windows 11
+- Wi-Fi switches that already work in the **Smart Life** app on your phone
+- For an air conditioner: a Tuya Wi-Fi IR remote, with the air conditioner already added to it in Smart Life
+- The PC on the same home network as the switches, at least for the first setup
 
-1. Pair your switches in the Smart Life app as usual.
-2. Sign up at [platform.tuya.com](https://platform.tuya.com) and go to **Cloud > Development > Create Cloud Project**. Choose **Smart Home** as the development method.
-3. Pick the data center for the country of your Smart Life account. Tuya [lists them here](https://developer.tuya.com/en/docs/iot/oem-app-data-center-distributed?id=Kafi0ku9l07qb).
-4. Authorize the suggested services. **IoT Core** must be one of them, and its free trial must be active under **Cloud Services**. For an air conditioner, also add **IR Control Hub Open Service**.
-5. In the project, open **Devices > Link App Account > Add App Account** and scan the QR code with Smart Life.
-6. In Light Island, open **Set up devices**, then enter the Access ID and Access Secret from the project's Overview page.
+Setup is done once. The longest part is step 2, on Tuya's website.
 
-Already use [TinyTuya](https://github.com/jasonacox/tinytuya)? Choose **Import devices.json** instead. This covers switches only, not the air-con remote.
+## 1. Install
 
-At home, switches need Tuya's site again only after adding or re-pairing one.
+1. Download **LightIsland.exe** from the [latest release](../../releases/latest).
+2. Move it to a folder where it can stay, such as `Documents`. Then double-click it.
+3. If Windows says it protected your PC, choose **More info > Run anyway**. This appears because the app is not signed. You can compare the file with the SHA-256 on the release page first.
+4. If Windows Firewall asks, allow **private networks**. The app uses this to find your switches.
 
-## Use it
+The setup window opens. To look around before connecting anything, choose **Try demo lights**.
+
+## 2. Get your Tuya keys
+
+Each switch has a private key that only Tuya can give you. To get the keys, you make a free project on Tuya's website and link your Smart Life account to it.
+
+### Step 1: Make a Tuya developer account
+
+Go to [platform.tuya.com](https://platform.tuya.com) and sign up. This account is separate from your Smart Life account.
+
+### Step 2: Create a project
+
+1. In the left menu, choose **Cloud**, then **Create Cloud Project**.
+2. Enter any name and choose any industry.
+3. For **Development Method**, choose **Smart Home**.
+4. For **Data Center**, choose the one for the country of your Smart Life account:
+
+   | Data center | Some of its countries |
+   |---|---|
+   | Western America | Malaysia, Indonesia, Philippines, Japan, Korea, United States, Canada, Brazil |
+   | Central Europe | United Kingdom, Germany, France, Spain, Italy, Turkey, South Africa, Australia, Singapore |
+   | India | India |
+   | China | Mainland China |
+
+   Not listed? See [Tuya's full list](https://developer.tuya.com/en/docs/iot/oem-app-data-center-distributed?id=Kafi0ku9l07qb). The wrong data center is the most common reason setup fails.
+
+5. Choose **Create**.
+
+### Step 3: Turn on the services
+
+1. When Tuya shows the list of API services, make sure **IoT Core** is included. For an air conditioner, add **IR Control Hub Open Service** too. Then choose **Authorize**.
+2. Open **Cloud > Cloud Services > IoT Core** and check that its free trial is active. If not, start or extend it there.
+
+You can add a service later from the project's **Service API** tab.
+
+### Step 4: Link your Smart Life account
+
+1. Open your project and choose the **Devices** tab.
+2. Choose **Link App Account** (it may say **Link Tuya App Account**), then **Add App Account**. A QR code appears.
+3. On your phone, open Smart Life, go to **Me** and tap the scan icon at the top. Scan the QR code.
+4. Tap **Confirm login** on the phone.
+5. Back on the website, choose how to link devices and allow them to be **controlled**, not only read. Choose **OK**.
+
+Your devices should now be listed in the **Devices** tab. If the list is empty, fix that before going on.
+
+### Step 5: Copy your two keys
+
+Open the project's **Overview** tab. Keep the page open. You need the **Access ID** and the **Access Secret** in the next part.
+
+> [!WARNING]
+> Treat the Access Secret like a password. Anyone who has it can control your linked devices. Never post it or include it in a screenshot.
+
+## 3. Connect your devices
+
+![The Light Island setup window](docs/setup.png)
+
+1. In Light Island, open the setup window. If it is closed, choose **⋯ > Set up devices…**.
+2. Paste the **Access ID** and **Access Secret**.
+3. Choose the same **Data center** as your Tuya project.
+4. Leave **Also control lights away from home** ticked if you want to use it outside your home.
+5. Choose **Connect**.
+
+The island opens with your switches. A switch with several buttons gets one tile for each button. They may show **Connecting…** or **Not reachable** for up to a minute the first time, while the app finds them on your network.
+
+If a message appears in the setup window instead, see [Fix a problem](#fix-a-problem).
+
+**Already use [TinyTuya](https://github.com/jasonacox/tinytuya)?** Choose **Import devices.json…** and skip part 2. This adds switches for use at home only. It does not add an air conditioner.
+
+## Everyday use
 
 | To do this | Do this |
 |---|---|
-| Switch a light | Click its tile |
-| Rename a switch, change its icon or hide it | Right-click its tile |
-| Turn off every light shown | **All off**, or **Lights off** if you also have other things. Only switches with the Light or Lamp icon are turned off |
+| Open the island | Point at it. It closes when you move away |
+| Switch something on or off | Click its tile |
+| Turn off all lights | **All off** or **Lights off**. Only tiles with a Light or Lamp icon are turned off |
 | Move the island | Drag it. It settles near edges and the middle |
-| Change the look | The sliders button |
 | Show or hide the island | **Ctrl+Alt+L**, or the icon by the clock |
-| Start with Windows, or quit | The **⋯** menu |
 
-With frosted glass on, the island does not appear in screenshots or screen sharing. It has to leave itself out of the picture it blurs. Clear glass does appear.
+### Rename a switch or change its icon
 
-## Away from home
+Right-click its tile. The icon also tells the app what is a light, so give fans and heaters their own icon to keep **Lights off** from touching them.
 
-Leave **Also control lights away from home** ticked in setup. The island always tries your home network first and uses Tuya's cloud only when a switch does not answer there. You can turn this off in the **⋯** menu.
+![The right-click menu with its icons](docs/icons.png)
 
-- It needs internet at both ends and an active Tuya trial, which has to be extended from time to time on Tuya's site.
-- Tuya's [free trial](https://developer.tuya.com/en/docs/iot/membership-service?id=K9m8k45jwvg9j) allows about 26,000 requests a month and control of 10 devices. The island checks through the cloud only when you open it, after a change, and every ten minutes.
+### Change the look
+
+Choose the sliders button at the top.
+
+![The Customise view](docs/customise.png)
+
+- **Clear** glass shows what is behind it. **Frosted** blurs it and needs Windows 10 version 2004 or later.
+- With **Frosted**, the island does not appear in screenshots or screen sharing.
+
+### Start with Windows, set up again or quit
+
+Choose **⋯** at the top. You can also bring back hidden switches here.
+
+![The main menu](docs/menu.png)
 
 ## Air conditioner
 
-You need a Tuya smart IR remote with the air conditioner already added to it in Smart Life. Click its card to open the remote.
+If you added **IR Control Hub Open Service** before connecting, your air conditioner has its own card. Click the card to open the remote, or its power button to turn it on or off.
 
-- It works through Tuya's cloud, so it needs internet and an active Tuya trial. Tuya's trial expires and has to be extended on its site.
-- IR is one-way. The island shows the last command Tuya sent, so it will not notice someone using the original remote.
-- While it is off, changes wait until you press **Turn on**.
-- Only the modes and speeds Tuya lists for your brand are shown. Tuya's service does not support swing.
+Added the service later? Choose **⋯ > Set up devices…** and connect again.
 
-## If a switch is not reachable
+- **It needs internet** and an active Tuya trial, because the commands go through Tuya's cloud.
+- **IR is one-way.** The island shows the last command, so it will not notice someone using the original remote. "Sent" means Tuya accepted the command.
+- **While it is off,** changes wait until you press **Turn on**.
+- **Modes and speeds** are the ones Tuya lists for your brand. Tuya's service does not support swing.
 
-- Put the PC on the same network as the switch, not guest Wi-Fi, and turn off any VPN.
-- Close Smart Life on your phone. Some switches accept only one local connection.
-- **Offline** means Tuya cannot reach it either. Check its power and Wi-Fi.
-- Run setup again if you re-paired the switch, because its key has changed.
+## Away from home
+
+There is nothing to switch over. The island tries your home network first and uses Tuya's cloud only for switches that do not answer there. To test it, connect your PC to a phone hotspot, wait about 20 seconds and switch a light.
+
+- It needs internet on your PC and at home, and an active Tuya trial.
+- The trial expires. Extend it on Tuya's site under **Cloud > Cloud Services > IoT Core**. Switches at home keep working without it.
+- The [free trial](https://www.tuya.com/vas/commodity/IOT_CORE_V2) allows 26,000 requests a month and control of 10 devices. To save requests, the island checks the cloud only when you open it, after a change, and every ten minutes.
+
+To turn this off, untick **⋯ > Control lights away from home**.
+
+## Fix a problem
+
+### Messages in the setup window
+
+| Message | What to do |
+|---|---|
+| The Access Secret does not match the Access ID | Copy both again from the project's **Overview** tab |
+| Tuya does not know this Access ID | Check the ID, and choose the same data center as your project |
+| IoT Core is not active | Start or extend its trial under **Cloud > Cloud Services**. Wait a few minutes and try again |
+| This project may not use the device service | Add **IoT Core** in the project's **Service API** tab |
+| Tuya has no devices for this project | Link your Smart Life account again (part 2, step 4). If devices are still missing, the project is in the wrong data center |
+| Add IR Control Hub Open Service | Add it in the project's **Service API** tab, then choose **Connect** again. Your switches already work |
+| Your PC's clock is wrong | Turn on **Set time automatically** in Windows |
+
+If the QR code will not link, note that Tuya allows one Smart Life account in at most two projects. Unlink it from an old one first.
+
+### On the tiles
+
+| Tile shows | What to do |
+|---|---|
+| Not reachable | Put the PC on the same network as the switch, not guest Wi-Fi, and turn off any VPN. Close Smart Life on your phone, because some switches accept one local connection at a time |
+| Offline | Tuya cannot reach it either. Check the switch's power and Wi-Fi |
+| Key changed. Run setup. | The switch was paired again and has a new key. Choose **⋯ > Set up devices…** and connect again |
+
+### The island is missing
+
+Press **Ctrl+Alt+L**, or click its icon by the clock. If there is no icon, start `LightIsland.exe` again.
+
+## Update or remove
+
+- **Update:** choose **⋯ > Quit**, replace `LightIsland.exe` with the new one and open it. Your setup is kept.
+- **New PC or Windows account:** run setup again. Saved keys only work for the Windows account that saved them.
+- **Remove:** untick **⋯ > Start with Windows**, choose **Quit**, then delete `LightIsland.exe` and the folder `%APPDATA%\LightIsland`. You can also delete your project on Tuya's site.
 
 ## What works
 
